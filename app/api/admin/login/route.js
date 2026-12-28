@@ -1,11 +1,19 @@
 import { NextResponse } from "next/server";
-import { getAdminCredentials, setAdminSession } from "../../../../lib/admin-auth";
+import { isAdminConfigured, setAdminSession, verifyAdminCredentials } from "../../../../lib/admin-auth";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request) {
-  const body = await request.json();
-  const credentials = getAdminCredentials();
+  if (!isAdminConfigured()) {
+    return NextResponse.json(
+      { ok: false, message: "El acceso al panel no está configurado." },
+      { status: 503 },
+    );
+  }
 
-  if (body.user === credentials.user && body.password === credentials.password) {
+  const body = await request.json().catch(() => null);
+
+  if (verifyAdminCredentials(body?.user, body?.password)) {
     setAdminSession();
     return NextResponse.json({ ok: true });
   }

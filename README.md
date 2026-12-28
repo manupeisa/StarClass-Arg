@@ -43,24 +43,14 @@ Abrir:
 http://127.0.0.1:3000/admin
 ```
 
-Usuario inicial:
-
-```text
-admin
-```
-
-Contraseña inicial:
-
-```text
-starclass2026
-```
-
-Para cambiar esos datos, crear un archivo `.env.local` con:
+El usuario y la contraseña se configuran con variables de entorno. En esta PC, crear un archivo `.env.local` con:
 
 ```text
 ADMIN_USER=tu_usuario
-ADMIN_PASSWORD=tu_contrasenia
+ADMIN_PASSWORD=tu_contraseña
 ```
+
+`ADMIN_USER` es opcional (por defecto es `admin`). `ADMIN_PASSWORD` es obligatoria: si falta, el panel queda cerrado. Al cambiarla, las sesiones abiertas se cierran. En Vercel, el cambio se aplica con el siguiente deploy.
 
 Desde el panel se puede:
 
